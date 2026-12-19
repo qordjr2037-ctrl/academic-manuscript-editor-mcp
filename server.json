@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/academic-manuscript-editor-mcp",
   "title": "Academic Manuscript Copy-Editor & Journal Readiness MCP",
-  "description": "Offline academic English copy-editor, non-native pitfall detector, clarity rewriter, and Nature/IEEE/Elsevier/APA 7/Lancet readiness checker.",
+  "description": "Offline academic manuscript copy-editor, pitfall audit & Nature/IEEE/Elsevier/APA7 readiness MCP.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/academic-manuscript-editor-mcp",
     "source": "github"
