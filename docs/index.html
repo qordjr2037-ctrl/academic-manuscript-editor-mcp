@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Academic Manuscript English Checker & Journal Readiness Tool (Nature, IEEE, Elsevier, APA 7) — EditDesk</title>
+  <meta name="description" content="Free offline browser tool for non-native researchers: detect academic English collocation pitfalls, cut wordiness, check passive voice & Nature/IEEE/Elsevier/APA 7 readiness, and share audit links with co-authors." />
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/" />
+  <meta property="og:title" content="Free Academic Manuscript English Checker & Journal Readiness Tool" />
+  <meta property="og:description" content="Instant browser-side academic copy-editing audit + Nature/IEEE/Elsevier/APA 7 pre-submission checklist + co-author share link." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EditDesk Academic Manuscript Checker",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Node.js (MCP)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/"
+  }
+  </script>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; }
+    h1 { font-size:1.55rem; margin:0 0 4px; }
+    .sub { color:var(--muted); font-size:0.95rem; margin:0; }
+    .cta-btn { display:inline-block; background:#0284c7; color:#fff; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:0.92rem; }
+    .cta-btn:hover { background:#0369a1; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:0.85rem; color:var(--muted); margin:10px 0 4px; font-weight:600; }
+    input, select, textarea { width:100%; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:inherit; font-size:0.95rem; }
+    textarea { min-height:160px; resize:vertical; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    button { background:#334155; color:#fff; border:none; border-radius:8px; padding:9px 14px; font-weight:600; cursor:pointer; font-size:0.9rem; }
+    button.primary { background:var(--accent); color:#0f172a; }
+    button:hover { opacity:0.92; }
+    .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:14px; }
+    @media (max-width: 600px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; }
+    .kpi .v { font-size:1.35rem; font-weight:700; color:var(--accent); }
+    .kpi .l { font-size:0.75rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:8px; }
+    th, td { text-align:left; border-bottom:1px solid var(--border); padding:7px 6px; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .badge { display:inline-block; padding:2px 7px; border-radius:99px; font-size:0.75rem; font-weight:700; }
+    .pass { background:rgba(34,197,94,0.18); color:#86efac; }
+    .fail { background:rgba(239,68,68,0.18); color:#fca5a5; }
+    .revised-box { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:0.92rem; white-space:pre-wrap; margin-top:8px; }
+    .banner { margin-top:20px; background:linear-gradient(135deg,#0c4a6e,#1e293b); border:1px solid #0284c7; border-radius:12px; padding:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .toast { font-size:0.85rem; color:#86efac; margin-left:6px; }
+    footer { margin-top:28px; color:var(--muted); font-size:0.82rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    footer a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Academic Manuscript English Checker &amp; Journal Readiness</h1>
+      <p class="sub">100% browser-side · Zero data uploaded · Built for non-native researchers (Nature, IEEE, Elsevier, APA 7, Lancet)</p>
+    </div>
+    <a class="cta-btn" href="https://4eok.185.8.106.224.sslip.io/h/K119?utm_source=gh-pages&utm_medium=web-tool&utm_campaign=header" target="_blank" rel="noopener">Free 1,000-Word Tracked Edit →</a>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.1rem;">1. Paste Manuscript Section</h2>
+      <label for="journal">Target Journal Profile</label>
+      <select id="journal">
+        <option value="nature">Nature (Abstract ≤200w, Title ≤90 chars)</option>
+        <option value="ieee">IEEE Transactions (Abstract ≤250w)</option>
+        <option value="elsevier">Elsevier Research Article (Abstract ≤250w)</option>
+        <option value="apa7">APA 7th Edition (Abstract ≤250w)</option>
+        <option value="lancet">The Lancet (Abstract ≤300w)</option>
+      </select>
+      <label for="title">Manuscript Title (optional)</label>
+      <input id="title" type="text" placeholder="e.g., Lightweight Transformer for Industrial Bearing Fault Detection" />
+      <label for="text">Abstract / Manuscript Text *</label>
+      <textarea id="text" placeholder="Paste your abstract or manuscript paragraph here..."></textarea>
+      <div class="row">
+        <button class="primary" id="runBtn">Run Audit</button>
+        <button id="sampleBtn">Load Sample</button>
+        <button id="shareBtn">Copy Co-Author Audit Link</button>
+        <span id="toast" class="toast"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:1.1rem;">2. Instant Audit Report</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kClarity">—</div><div class="l">Clarity Score</div></div>
+        <div class="kpi"><div class="v" id="kReady">—</div><div class="l">Journal Ready</div></div>
+        <div class="kpi"><div class="v" id="kPassive">—</div><div class="l">Passive / Sent</div></div>
+        <div class="kpi"><div class="v" id="kSaved">—</div><div class="l">Words Cut</div></div>
+      </div>
+
+      <h3 style="margin:10px 0 4px;font-size:0.95rem;">Non-Native Pitfalls &amp; Wordiness</h3>
+      <div id="issuesWrap" style="color:var(--muted);font-size:0.88rem;">Run an audit or click "Load Sample" to inspect issues.</div>
+
+      <h3 style="margin:14px 0 4px;font-size:0.95rem;">Concise Academic Rewrite Preview</h3>
+      <div id="revisedBox" class="revised-box" style="color:var(--muted);">Your tightened draft will appear here.</div>
+
+      <h3 style="margin:14px 0 4px;font-size:0.95rem;">Pre-Submission Journal Checklist</h3>
+      <div id="checkWrap" style="color:var(--muted);font-size:0.88rem;">Checks title length, abstract limit, citations, figures/tables, and compliance statements.</div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <strong style="font-size:1.05rem;">Need full tracked-change academic editing with line-by-line editor notes?</strong>
+      <div style="color:#cbd5e1;font-size:0.9rem;">EditDesk edits (never ghostwrites) your manuscript for journal tone, grammar &amp; clarity. <strong>First 1,000 words free</strong> · Plan US$29/mo (100,000 words/mo).</div>
+    </div>
+    <a class="cta-btn" href="https://4eok.185.8.106.224.sslip.io/h/K119?utm_source=gh-pages&utm_medium=web-tool&utm_campaign=footer" target="_blank" rel="noopener">Try EditDesk Free (1,000 Words) →</a>
+  </div>
+
+  <footer>
+    <span>Also available as an offline MCP server for Claude Desktop &amp; Cursor: <a href="https://github.com/qordjr2037-ctrl/academic-manuscript-editor-mcp">GitHub Repo &amp; .mcpb</a></span>
+    <span>DeskWorks AI · <a href="https://4eok.185.8.106.224.sslip.io/h/K119?utm_source=gh-pages&utm_medium=footer-link">EditDesk</a></span>
+  </footer>
+</div>
+
+<script>
+const PITFALLS = [
+  { re: /\bdiscuss(?:ed|ing|es)?\s+about\b/gi, issue: 'Redundant preposition ("discuss about")', fix: 'Use "discuss" directly' },
+  { re: /\binformations\b/gi, issue: 'Uncountable plural ("informations")', fix: 'Use "information"' },
+  { re: /\bresearches\b/gi, issue: 'Uncountable plural ("researches")', fix: 'Use "research" or "studies"' },
+  { re: /\bequipments\b/gi, issue: 'Uncountable plural ("equipments")', fix: 'Use "equipment"' },
+  { re: /\bevidences\b/gi, issue: 'Uncountable plural ("evidences")', fix: 'Use "evidence"' },
+  { re: /\bmake\s+a\s+research\b/gi, issue: 'Non-native collocation', fix: 'Use "conduct research"' },
+  { re: /\baccording\s+to\s+me\b/gi, issue: 'Informal phrasing', fix: 'Use "our findings suggest"' },
+  { re: /\bvery\s+unique\b/gi, issue: 'Absolute modifier', fix: 'Use "unique"' },
+  { re: /\bnowadays\b/gi, issue: 'Informal adverb', fix: 'Use "currently" or "recently"' },
+  { re: /\ba\s+lot\s+of\b/gi, issue: 'Informal quantifier', fix: 'Use "numerous" or exact count' },
+  { re: /\bget\s+better\b/gi, issue: 'Informal verb', fix: 'Use "improve"' },
+  { re: /\bfind\s+out\b/gi, issue: 'Phrasal verb', fix: 'Use "determine" or "identify"' },
+  { re: /\bproven\s+that\b/gi, issue: 'Overclaim', fix: 'Use "demonstrated that"' },
+  { re: /\bin\s+the\s+other\s+hand\b/gi, issue: 'Preposition error', fix: 'Use "on the other hand"' },
+  { re: /\bdata\s+is\b/gi, issue: 'Plural convention', fix: 'Prefer "data are" for Nature/IEEE/APA' }
+];
+const WORDINESS = [
+  { re: /\bin\s+order\s+to\b/gi, rep: 'to' },
+  { re: /\bdue\s+to\s+the\s+fact\s+that\b/gi, rep: 'because' },
+  { re: /\bin\s+spite\s+of\s+the\s+fact\s+that\b/gi, rep: 'although' },
+  { re: /\ba\s+large\s+number\s+of\b/gi, rep: 'many' },
+  { re: /\bat\s+the\s+present\s+time\b/gi, rep: 'currently' },
+  { re: /\bfor\s+the\s+purpose\s+of\b/gi, rep: 'for' },
+  { re: /\bin\s+the\s+event\s+that\b/gi, rep: 'if' },
+  { re: /\bit\s+is\s+worth\s+noting\s+that\b/gi, rep: 'notably,' },
+  { re: /\bhas\s+the\s+ability\s+to\b/gi, rep: 'can' },
+  { re: /\bmake\s+use\s+of\b/gi, rep: 'use' },
+  { re: /\bprior\s+to\b/gi, rep: 'before' },
+  { re: /\bwith\s+regard\s+to\b/gi, rep: 'regarding' },
+  { re: /\bplay\s+an\s+important\s+role\s+in\b/gi, rep: 'shape' }
+];
+const JOURNALS = {
+  nature: { name:'Nature', absMax:200, titleMax:90, req:['data availability','competing interests'] },
+  ieee: { name:'IEEE Transactions', absMax:250, titleMax:140, req:['funding','acknowledgment'] },
+  elsevier: { name:'Elsevier', absMax:250, titleMax:150, req:['data availability','funding'] },
+  apa7: { name:'APA 7th Edition', absMax:250, titleMax:120, req:['ethics','conflict of interest'] },
+  lancet: { name:'The Lancet', absMax:300, titleMax:120, req:['funding','ethics'] }
+};
+const PASSIVE = /\b(is|are|was|were|be|been|being)\s+([a-z]+ed|shown|found|observed|measured|reported|tested|analyzed|evaluated|used|done|made|seen|known|given|taken)\b/gi;
+
+function wc(s){ const m=(s||'').trim().match(/\b[\w'-]+\b/g); return m?m.length:0; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function runAudit() {
+  const jKey = document.getElementById('journal').value;
+  const spec = JOURNALS[jKey] || JOURNALS.nature;
+  const title = document.getElementById('title').value.trim();
+  const text = document.getElementById('text').value.trim();
+  if (!text) return;
+
+  const words = wc(text);
+  const sents = text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).filter(Boolean);
+  const sCount = Math.max(1, sents.length);
+  const passiveHits = (text.match(PASSIVE) || []).length;
+  const passivePct = Math.round((passiveHits / sCount) * 100);
+
+  const issues = [];
+  for (const p of PITFALLS) {
+    const m = text.match(p.re);
+    if (m) issues.push({ phrase: m[0], type: p.issue, fix: p.fix, n: m.length });
+  }
+  let revised = text;
+  for (const w of WORDINESS) {
+    const m = revised.match(w.re);
+    if (m) {
+      issues.push({ phrase: m[0], type: 'Wordy filler', fix: `Replace with "${w.rep}"`, n: m.length });
+      revised = revised.replace(w.re, match => match[0]===match[0].toUpperCase() ? w.rep[0].toUpperCase()+w.rep.slice(1) : w.rep);
+    }
+  }
+  revised = revised.replace(/\bdiscuss\s+about\b/gi,'discuss').replace(/\binformations\b/gi,'information').replace(/\bresearches\b/gi,'studies').replace(/\bvery\s+unique\b/gi,'unique');
+
+  const saved = Math.max(0, words - wc(revised));
+  let clarity = Math.max(20, Math.min(100, 100 - issues.length * 6 - (passivePct > 45 ? 10 : 0)));
+
+  const low = (title + ' ' + text).toLowerCase();
+  const checks = [
+    { name: 'Title length', ok: title.length > 10 && title.length <= spec.titleMax, info: `${title.length} chars (max ${spec.titleMax})` },
+    { name: 'Abstract word limit', ok: words > 0 && words <= spec.absMax, info: `${words} words (max ${spec.absMax})` },
+    { name: 'Citations present', ok: /\[\d+\]|\([A-Z][a-z]+.*?\d{4}\)/.test(text), info: 'Numbered [1] or (Author, Year)' },
+    { name: 'Figure/Table callout', ok: /\b(fig(?:ure)?\.?\s*\d+|table\s*\d+)\b/i.test(text), info: 'Fig. 1 / Table 1 reference' },
+    { name: 'Compliance keywords', ok: spec.req.every(k => low.includes(k)), info: spec.req.join(', ') }
+  ];
+  const readyPct = Math.round((checks.filter(c=>c.ok).length / checks.length) * 100);
+
+  document.getElementById('kClarity').textContent = clarity + '/100';
+  document.getElementById('kReady').textContent = readyPct + '%';
+  document.getElementById('kPassive').textContent = passivePct + '%';
+  document.getElementById('kSaved').textContent = '-' + saved + 'w';
+
+  document.getElementById('issuesWrap').innerHTML = issues.length
+    ? `<table><thead><tr><th>Found</th><th>Issue</th><th>Fix</th></tr></thead><tbody>${issues.map(i=>`<tr><td><code>${esc(i.phrase)}</code> (${i.n}x)</td><td>${esc(i.type)}</td><td>${esc(i.fix)}</td></tr>`).join('')}</tbody></table>`
+    : '<span class="badge pass">No common pitfalls detected</span>';
+
+  document.getElementById('revisedBox').textContent = revised;
+  document.getElementById('checkWrap').innerHTML = `<table><tbody>${checks.map(c=>`<tr><td><span class="badge ${c.ok?'pass':'fail'}">${c.ok?'PASS':'FIX'}</span></td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.info)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+document.getElementById('runBtn').addEventListener('click', runAudit);
+document.getElementById('sampleBtn').addEventListener('click', () => {
+  document.getElementById('journal').value = 'nature';
+  document.getElementById('title').value = 'Lightweight Transformer for Industrial Bearing Fault Detection';
+  document.getElementById('text').value = 'Nowadays, in order to discuss about the new informations from vibration sensors, we make a research that is very unique. Due to the fact that a large number of researches were evaluated [1], it is worth noting that our method has the ability to get better accuracy on bearing datasets (Fig. 1). Data availability and competing interests are declared in the Methods section.';
+  runAudit();
+});
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const payload = {
+    j: document.getElementById('journal').value,
+    t: document.getElementById('title').value.slice(0, 140),
+    x: document.getElementById('text').value.slice(0, 1400)
+  };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = `${location.origin}${location.pathname}#r=${encoded}`;
+  history.replaceState(null, '', `#r=${encoded}`);
+  navigator.clipboard?.writeText(url).catch(()=>{});
+  const el = document.getElementById('toast');
+  el.textContent = 'Co-author link copied!';
+  setTimeout(() => { el.textContent = ''; }, 3000);
+});
+
+(function initFromHash(){
+  const h = location.hash;
+  if (h && h.startsWith('#r=')) {
+    try {
+      const p = JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));
+      if (p.j) document.getElementById('journal').value = p.j;
+      if (p.t) document.getElementById('title').value = p.t;
+      if (p.x) document.getElementById('text').value = p.x;
+      runAudit();
+    } catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "academic-manuscript-editor-mcp",
+  "display_name": "Academic Manuscript Copy-Editor & Journal Readiness MCP",
+  "version": "0.1.0",
+  "description": "Offline academic English copy-editor, non-native pitfall detector, clarity rewriter, and Nature/IEEE/Elsevier/APA 7/Lancet pre-submission readiness checker.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/academic-manuscript-editor-mcp"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/academic-manuscript-editor-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/academic-manuscript-editor-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_manuscript_style",
+      "description": "Audit academic text for non-native English pitfalls, passive voice ratio, hedging density, wordiness, and Flesch-Kincaid grade."
+    },
+    {
+      "name": "check_journal_readiness",
+      "description": "Check manuscript title, abstract, body length, sections, citations, figure/table callouts, and compliance statements against Nature, IEEE, Elsevier, APA 7, or Lancet."
+    },
+    {
+      "name": "rewrite_clarity_suggestions",
+      "description": "Tighten wordy academic filler and fix common non-native grammar errors with word-count reduction metrics."
+    }
+  ]
+}

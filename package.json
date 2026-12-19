@@ -1,0 +1,34 @@
+{
+  "name": "academic-manuscript-editor-mcp",
+  "version": "0.1.0",
+  "description": "Offline Academic Manuscript Copy-Editor & Journal Readiness MCP Server for non-native researchers (Nature, IEEE, Elsevier, APA 7, Lancet).",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "academic-manuscript-editor-mcp": "bin/academic-manuscript-editor-mcp.js"
+  },
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "mcp",
+    "academic-writing",
+    "academic-editor",
+    "manuscript-audit",
+    "copy-editor",
+    "research-paper",
+    "ieee",
+    "nature",
+    "elsevier",
+    "apa7"
+  ],
+  "author": "DeskWorks AI",
+  "homepage": "https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/academic-manuscript-editor-mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
